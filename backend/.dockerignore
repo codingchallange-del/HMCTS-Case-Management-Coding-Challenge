@@ -1,0 +1,7 @@
+.git
+.gitignore
+target
+api-docs
+ops
+.env
+.env.*

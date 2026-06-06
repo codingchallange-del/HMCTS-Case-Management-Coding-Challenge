@@ -1,0 +1,258 @@
+:root {
+    --bg: #f4efe8;
+    --ink: #132126;
+    --muted: #60717b;
+    --panel: #fffaf4;
+    --line: #e4d8ca;
+    --primary: #1460d2;
+    --danger: #b8402c;
+    --todo: #6d7e8a;
+    --inprogress: #c17300;
+    --done: #1f8f4d;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    color: var(--ink);
+    font-family: "IBM Plex Sans", sans-serif;
+    background:
+        radial-gradient(circle at 15% 10%, #f7dcc5 0, transparent 24%),
+        radial-gradient(circle at 85% 20%, #c8e4fa 0, transparent 25%),
+        var(--bg);
+    min-height: 100vh;
+}
+
+.bg-shape {
+    position: fixed;
+    inset: auto auto 2rem 2rem;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: linear-gradient(140deg, #f4b65f, #f1975c);
+    opacity: 0.22;
+    filter: blur(12px);
+    pointer-events: none;
+}
+
+.page-header {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2.4rem 1rem 1.2rem;
+    animation: rise-in 350ms ease-out;
+}
+
+.page-header h1 {
+    margin: 0;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: clamp(2rem, 5vw, 3rem);
+}
+
+.page-header p {
+    margin: 0.35rem 0 0;
+    color: var(--muted);
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 1rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 1rem 2rem;
+}
+
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 1rem;
+    box-shadow: 0 10px 24px rgba(19, 33, 38, 0.08);
+    animation: rise-in 350ms ease-out;
+}
+
+h2 {
+    margin: 0 0 0.8rem;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 1.2rem;
+}
+
+form {
+    display: grid;
+    gap: 0.75rem;
+}
+
+label {
+    display: grid;
+    gap: 0.35rem;
+    font-size: 0.92rem;
+    color: var(--muted);
+}
+
+input,
+textarea,
+select,
+button {
+    font: inherit;
+}
+
+input,
+textarea,
+select {
+    padding: 0.6rem 0.7rem;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--ink);
+}
+
+textarea {
+    min-height: 88px;
+    resize: vertical;
+}
+
+button {
+    border: 0;
+    border-radius: 9px;
+    padding: 0.65rem 0.9rem;
+    cursor: pointer;
+    transition: transform 120ms ease, opacity 120ms ease;
+}
+
+button:hover {
+    transform: translateY(-1px);
+}
+
+.create-panel button {
+    background: var(--primary);
+    color: #fff;
+    font-weight: 600;
+}
+
+.board-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.filters {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+}
+
+.filters button {
+    background: #efe7dc;
+    color: var(--ink);
+    padding: 0.45rem 0.7rem;
+}
+
+.filters button.active {
+    background: var(--ink);
+    color: #fff;
+}
+
+.status-line {
+    margin: 0.5rem 0 0.8rem;
+    color: var(--muted);
+}
+
+.task-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.8rem;
+}
+
+.task-card {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #fff;
+    padding: 0.8rem;
+}
+
+.task-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    align-items: baseline;
+}
+
+.task-title {
+    margin: 0;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 1.05rem;
+}
+
+.task-status {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.task-status.todo {
+    color: var(--todo);
+}
+
+.task-status.in_progress {
+    color: var(--inprogress);
+}
+
+.task-status.done {
+    color: var(--done);
+}
+
+.task-desc {
+    margin: 0.4rem 0 0.5rem;
+    color: #374a53;
+    white-space: pre-wrap;
+}
+
+.task-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    font-size: 0.82rem;
+    color: var(--muted);
+}
+
+.task-actions {
+    margin-top: 0.6rem;
+    display: flex;
+    gap: 0.5rem;
+}
+
+.task-actions .status-select {
+    min-width: 140px;
+}
+
+.delete-btn {
+    background: #f8ddd7;
+    color: var(--danger);
+    font-weight: 600;
+}
+
+@keyframes rise-in {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 900px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+}
